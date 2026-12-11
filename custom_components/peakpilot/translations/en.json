@@ -1,0 +1,67 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to PeakPilot",
+        "description": "Make a Home Assistant token on your PeakPilot Account page (choose \"Home Assistant\" as your battery first), then paste it here. Enter your battery's continuous charge and discharge power from its data sheet.",
+        "data": {
+          "token": "PeakPilot token",
+          "profile": "Battery",
+          "max_charge_w": "Battery's charge power",
+          "max_discharge_w": "Battery's discharge power",
+          "server": "PeakPilot address"
+        }
+      },
+      "battery": {
+        "title": "Your battery's sensors and controls",
+        "description": "PeakPilot uses these from your {battery} integration. We've filled in what we could find: check each one. Power sensors can be in W or kW.",
+        "data": {
+          "soc_entity": "Battery level (%)",
+          "battery_power_entity": "Battery power",
+          "battery_positive": "A positive battery power means",
+          "grid_power_entity": "Grid power",
+          "grid_positive": "A positive grid power means",
+          "pv_power_entity": "Solar power (optional)",
+          "load_power_entity": "House use (optional)",
+          "control_mode": "Storage control mode",
+          "command_mode": "Storage command mode",
+          "default_mode": "Storage default mode",
+          "ac_charge_policy": "Storage AC charge policy",
+          "charge_limit": "Storage charge limit",
+          "discharge_limit": "Storage discharge limit",
+          "command_timeout": "Storage command timeout (if your integration has it)",
+          "device_id": "Huawei battery device",
+          "charge_from_grid": "Charge from grid switch"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New PeakPilot token",
+        "description": "PeakPilot didn't accept the token, so your battery is back on its own settings. Make a new token on your PeakPilot Account page and paste it here.",
+        "data": {"token": "PeakPilot token"}
+      }
+    },
+    "error": {
+      "invalid_auth": "PeakPilot didn't accept that token. Check you chose \"Home Assistant\" as your battery on your Account page, then make a new token.",
+      "cannot_connect": "Couldn't reach PeakPilot. Check your internet connection and try again.",
+      "wrong_select": "This control doesn't have the options PeakPilot needs. Pick the storage control from your SolarEdge integration."
+    },
+    "abort": {
+      "already_configured": "PeakPilot is already set up.",
+      "reauth_successful": "Token updated. PeakPilot is running your battery again."
+    }
+  },
+  "selector": {
+    "profile": {"options": {"solaredge": "SolarEdge with a battery (SolarEdge Modbus)", "huawei": "Huawei LUNA2000 (Huawei Solar)"}},
+    "battery_positive": {"options": {"charging": "Charging", "discharging": "Discharging"}},
+    "grid_positive": {"options": {"import": "Importing from the grid", "export": "Exporting to the grid"}}
+  },
+  "entity": {
+    "sensor": {
+      "status": {"name": "Battery plan"},
+      "last_contact": {"name": "Last plan from PeakPilot"}
+    },
+    "switch": {
+      "control": {"name": "Let PeakPilot run the battery"}
+    }
+  }
+}
