@@ -17,7 +17,8 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          ignore: brands
+          # brands, license and topics are only needed to join the default HACS list, not to install as a custom repository
+          ignore: brands license topics
   tests:
     runs-on: ubuntu-latest
     steps:
